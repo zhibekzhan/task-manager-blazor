@@ -1,0 +1,107 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<div class="page-root">
+  <div class="todo-container">
+    <h1 class="page-title">Менеджер задач</h1>
+    <p class="page-p">для твоей продуктивности.</p>
+
+    <div class="todo-form">
+      <input @bind="newTitle" @bind:event="oninput" class="todo-input" placeholder="Новая задача..." />
+      <button class="btn-add" @onclick="AddTask">Добавить</button>
+    </div>
+
+    <div class="todo-content">
+      <p class="todo-footer">
+        Активные: @Tasks.Count(t => !t.IsCompleted)<br />
+        Выполненные: @Tasks.Count(t => t.IsCompleted)
+      </p>
+      <div class="filters">
+        <button class="filter-btn @(currentFilter == Filter.All ? "active" : "")"
+          @onclick="@(() => SetFilter(Filter.All))">Все</button>
+        <button class="filter-btn @(currentFilter == Filter.Active ? "active" : "")"
+          @onclick="@(() => SetFilter(Filter.Active))">Активные</button>
+        <button class="filter-btn @(currentFilter == Filter.Completed ? "active" : "")"
+          @onclick="@(() => SetFilter(Filter.Completed))">Выполненные</button>
+      </div>
+
+      <ul class="todo-list">
+        @foreach (var task in FilteredTasks)
+        {
+          <li class="todo-item @(task.IsCompleted ? "done" : "")">
+            <div class="todo-left">
+              <input type="checkbox" checked="@task.IsCompleted" @onchange="@(() => ToggleTask(task.Id))" />
+              <div class="todo-texts">
+                <span class="todo-title">@task.Title</span>
+                <span class="todo-meta">Создано: @DateTime.Now.ToString("dd.MM, HH:mm")</span>
+              </div>
+            </div>
+
+            <button class="btn-delete" @onclick="@(() => DeleteTask(task.Id))">Удалить</button>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</div>
+
+@code {
+  private string newTitle = string.Empty;
+
+  private enum Filter
+  {
+    All,
+    Active,
+    Completed
+  }
+
+  private Filter currentFilter = Filter.All;
+
+  private List<TodoItem> Tasks = new List<TodoItem>();
+
+  private IEnumerable<TodoItem> FilteredTasks => currentFilter switch
+  {
+    Filter.Active => Tasks.Where(t => !t.IsCompleted),
+    Filter.Completed => Tasks.Where(t => t.IsCompleted),
+    _ => Tasks
+  };
+
+  private void AddTask()
+  {
+    if (!string.IsNullOrWhiteSpace(newTitle))
+    {
+      Tasks.Add(new TodoItem { Id = Guid.NewGuid(), Title = newTitle, IsCompleted = false });
+      newTitle = string.Empty;
+    }
+  }
+
+  private void ToggleTask(Guid id)
+  {
+    var task = Tasks.FirstOrDefault(t => t.Id == id);
+    if (task != null)
+    {
+      task.IsCompleted = !task.IsCompleted;
+    }
+  }
+
+  private void DeleteTask(Guid id)
+  {
+    var task = Tasks.FirstOrDefault(t => t.Id == id);
+    if (task != null)
+    {
+      Tasks.Remove(task);
+    }
+  }
+
+  private void SetFilter(Filter filter)
+  {
+    currentFilter = filter;
+  }
+
+  private class TodoItem
+  {
+    public Guid Id { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public bool IsCompleted { get; set; }
+  }
+}

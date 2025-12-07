@@ -1,0 +1,41 @@
+{
+  "Files": [
+    {
+      "Id": "/Users/zhibekzhaan/Downloads/TaskManagerBlazor/TaskManagerBlazor/obj/Debug/net8.0/scopedcss/projectbundle/TaskManagerBlazor.bundle.scp.css",
+      "PackagePath": "staticwebassets/TaskManagerBlazor.bundle.scp.css"
+    },
+    {
+      "Id": "/Users/zhibekzhaan/Downloads/TaskManagerBlazor/TaskManagerBlazor/wwwroot/app.css",
+      "PackagePath": "staticwebassets/app.css"
+    },
+    {
+      "Id": "/Users/zhibekzhaan/Downloads/TaskManagerBlazor/TaskManagerBlazor/wwwroot/bootstrap/bootstrap.min.css",
+      "PackagePath": "staticwebassets/bootstrap/bootstrap.min.css"
+    },
+    {
+      "Id": "/Users/zhibekzhaan/Downloads/TaskManagerBlazor/TaskManagerBlazor/wwwroot/bootstrap/bootstrap.min.css.map",
+      "PackagePath": "staticwebassets/bootstrap/bootstrap.min.css.map"
+    },
+    {
+      "Id": "/Users/zhibekzhaan/Downloads/TaskManagerBlazor/TaskManagerBlazor/wwwroot/favicon.png",
+      "PackagePath": "staticwebassets/favicon.png"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.TaskManagerBlazor.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.TaskManagerBlazor.props",
+      "PackagePath": "build\\TaskManagerBlazor.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.TaskManagerBlazor.props",
+      "PackagePath": "buildMultiTargeting\\TaskManagerBlazor.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.TaskManagerBlazor.props",
+      "PackagePath": "buildTransitive\\TaskManagerBlazor.props"
+    }
+  ],
+  "ElementsToRemove": []
+}
